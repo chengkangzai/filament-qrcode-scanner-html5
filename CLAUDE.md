@@ -195,5 +195,5 @@ Tests use Pest with Orchestra Testbench. The `TestCase` class (`tests/TestCase.p
 
 - PHP 8.2+
 - Laravel 11, 12
-- Filament 4.x
-- Livewire 3.x
+- Filament 4.x, 5.x
+- Livewire 3.x, 4.x
