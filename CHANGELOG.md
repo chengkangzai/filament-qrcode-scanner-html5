@@ -2,6 +2,12 @@
 
 All notable changes to `filament-qrcode-scanner-html5` will be documented in this file.
 
+## v2.1.1 - 2026-07-06
+
+### Fixed
+
+- **Modal close on Filament v4 Pages / Livewire components** - The scanner modal closed form-component actions via the legacy `unmountFormComponentAction()`, which only exists where `InteractsWithForms` is present (Resource create/edit pages). On custom Pages and Livewire components (which use `InteractsWithSchemas`) the method is absent, so closing the modal threw `Livewire\Exceptions\MethodNotFoundException` and 500'd the request — surfacing an "Error while loading page" toast and rolling back the `$wire.set()` that writes the scanned value. The modal now closes via the universally-present `unmountAction()`, matching how Filament v4 core closes every action modal. The old `typeof $wire.method === 'function'` guard was ineffective because Livewire's `$wire` proxy makes every property callable.
+
 ## v2.1.0 - 2026-03-02
 
 ### Added

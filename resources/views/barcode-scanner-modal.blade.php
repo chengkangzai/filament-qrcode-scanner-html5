@@ -75,17 +75,17 @@
     },
 
     closeModal() {
-        if (this.isHeaderAction) {
-            if (typeof $wire.unmountAction === 'function') {
-                $wire.unmountAction(false);
-            }
-        } else {
-            if (typeof $wire.unmountFormComponentAction === 'function') {
-                $wire.unmountFormComponentAction(false);
-            } else if (typeof $wire.unmountAction === 'function') {
-                $wire.unmountAction(false);
-            }
-        }
+        // Filament v4 unified header, table and schema/form-component actions under a
+        // single unmountAction() (see filament/actions action-modal.blade.php, which
+        // closes every action modal with $wire.unmountAction(false)). The legacy
+        // unmountFormComponentAction() only exists where InteractsWithForms is present
+        // (Resource create/edit pages); it is ABSENT on custom Pages and Livewire
+        // components that use InteractsWithSchemas, so calling it there throws
+        // MethodNotFoundException and 500s the Livewire request. A
+        // `typeof $wire.method === 'function'` guard cannot detect this, because the
+        // Livewire $wire proxy makes every property callable — so always call the
+        // universally-present unmountAction().
+        $wire.unmountAction(false);
     }
 }"
     x-on:modal-closed.window="$refs.scanner?.destroy?.()"
