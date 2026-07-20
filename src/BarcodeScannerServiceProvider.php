@@ -5,6 +5,7 @@ namespace CCK\FilamentQrcodeScannerHtml5;
 use CCK\FilamentQrcodeScannerHtml5\Enums\BarcodeFormat;
 use CCK\FilamentQrcodeScannerHtml5\Livewire\BarcodeScanner;
 use Filament\Schemas\Components\Component as FormComponent;
+use Filament\Schemas\Schema;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 
@@ -45,13 +46,19 @@ class BarcodeScannerServiceProvider extends ServiceProvider
 
             [$statePath, $value, $formatId] = $params;
 
-            if (! method_exists($component, 'getCachedForms')) {
+            $schemas = $this->getCachedSchemasOf($component);
+
+            if ($schemas === []) {
                 $returnEarly($value);
 
                 return;
             }
 
-            foreach ($component->getCachedForms() as $form) {
+            foreach ($schemas as $form) {
+                if (! $form instanceof Schema) {
+                    continue;
+                }
+
                 $formComponent = $form->getComponent(
                     fn (FormComponent $c) => $c->getStatePath() === $statePath
                 );
@@ -82,6 +89,30 @@ class BarcodeScannerServiceProvider extends ServiceProvider
 
             $returnEarly($value);
         });
+    }
+
+    /**
+     * Resolve the Livewire component's cached schemas.
+     *
+     * Filament v4 moved schema caching onto `InteractsWithSchemas`, which every
+     * component implementing `HasSchemas` uses — including plain Pages. The older
+     * `getCachedForms()` is a deprecated alias that only `InteractsWithForms`
+     * provides, so Pages (Filament\Pages\BasePage) do not have it. Looking only for
+     * `getCachedForms()` silently skipped the state modifier on every Page.
+     *
+     * @return array<string, ?Schema>
+     */
+    protected function getCachedSchemasOf(object $component): array
+    {
+        if (method_exists($component, 'getCachedSchemas')) {
+            return $component->getCachedSchemas();
+        }
+
+        if (method_exists($component, 'getCachedForms')) {
+            return $component->getCachedForms();
+        }
+
+        return [];
     }
 
     protected function registerHeaderActionHook(): void

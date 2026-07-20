@@ -67,7 +67,7 @@ class BarcodeScannerAction extends Action
      * ->modifyStateUsingJs("(value, formatId) => value.replace(/^0+/, '')")
      * ->modifyStateUsingJs("(value, formatId) => formatId === 8 && value.startsWith('0') ? value.slice(1) : value")
      *
-     * Format IDs: QR=0, PDF417=10, Code39=4, Code128=6, DataMatrix=12, ITF=8
+     * Format IDs (Html5QrcodeSupportedFormats): QR=0, Code39=3, Code93=4, Code128=5, DataMatrix=6, ITF=8, PDF417=11
      */
     public function modifyStateUsingJs(?string $jsFunction): static
     {

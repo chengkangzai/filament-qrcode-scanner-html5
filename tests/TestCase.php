@@ -28,6 +28,8 @@ abstract class TestCase extends Orchestra
             \Filament\Support\SupportServiceProvider::class,
             \Filament\FilamentServiceProvider::class,
             \Filament\Forms\FormsServiceProvider::class,
+            \Filament\Schemas\SchemasServiceProvider::class,
+            \Filament\Actions\ActionsServiceProvider::class,
         ] as $provider) {
             if (class_exists($provider)) {
                 $providers[] = $provider;
