@@ -156,7 +156,7 @@ it('returns html5-qrcode format ids', function () {
     $this->instance->supportedFormats([BarcodeFormat::QRCode, BarcodeFormat::Code128]);
     $formatIds = $this->instance->exposeHtml5QrcodeFormatIds();
 
-    expect($formatIds)->toBe([0, 6]);
+    expect($formatIds)->toBe([0, 5]);
 });
 
 it('can set custom labels', function () {

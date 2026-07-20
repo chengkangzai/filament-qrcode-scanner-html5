@@ -6,14 +6,14 @@ it('has correct format ids for all barcode types', function () {
     expect(BarcodeFormat::QRCode->value)->toBe(0)
         ->and(BarcodeFormat::Aztec->value)->toBe(1)
         ->and(BarcodeFormat::Codabar->value)->toBe(2)
-        ->and(BarcodeFormat::Code39->value)->toBe(4)
-        ->and(BarcodeFormat::Code93->value)->toBe(5)
-        ->and(BarcodeFormat::Code128->value)->toBe(6)
+        ->and(BarcodeFormat::Code39->value)->toBe(3)
+        ->and(BarcodeFormat::Code93->value)->toBe(4)
+        ->and(BarcodeFormat::Code128->value)->toBe(5)
+        ->and(BarcodeFormat::DataMatrix->value)->toBe(6)
         ->and(BarcodeFormat::ITF->value)->toBe(8)
         ->and(BarcodeFormat::Ean13->value)->toBe(9)
-        ->and(BarcodeFormat::Pdf417->value)->toBe(10)
-        ->and(BarcodeFormat::Ean8->value)->toBe(11)
-        ->and(BarcodeFormat::DataMatrix->value)->toBe(12)
+        ->and(BarcodeFormat::Ean8->value)->toBe(10)
+        ->and(BarcodeFormat::Pdf417->value)->toBe(11)
         ->and(BarcodeFormat::UpcA->value)->toBe(14)
         ->and(BarcodeFormat::UpcE->value)->toBe(15);
 });
@@ -36,17 +36,17 @@ it('returns correct labels for all barcode formats', function () {
 
 it('can create format from html5-qrcode format id', function () {
     expect(BarcodeFormat::fromHtml5QrcodeFormat(0))->toBe(BarcodeFormat::QRCode)
-        ->and(BarcodeFormat::fromHtml5QrcodeFormat(6))->toBe(BarcodeFormat::Code128)
+        ->and(BarcodeFormat::fromHtml5QrcodeFormat(5))->toBe(BarcodeFormat::Code128)
+        ->and(BarcodeFormat::fromHtml5QrcodeFormat(6))->toBe(BarcodeFormat::DataMatrix)
         ->and(BarcodeFormat::fromHtml5QrcodeFormat(8))->toBe(BarcodeFormat::ITF)
-        ->and(BarcodeFormat::fromHtml5QrcodeFormat(10))->toBe(BarcodeFormat::Pdf417)
-        ->and(BarcodeFormat::fromHtml5QrcodeFormat(12))->toBe(BarcodeFormat::DataMatrix);
+        ->and(BarcodeFormat::fromHtml5QrcodeFormat(11))->toBe(BarcodeFormat::Pdf417);
 });
 
 it('returns null for invalid format id', function () {
     expect(BarcodeFormat::fromHtml5QrcodeFormat(999))->toBeNull()
         ->and(BarcodeFormat::fromHtml5QrcodeFormat(-1))->toBeNull()
-        ->and(BarcodeFormat::fromHtml5QrcodeFormat(3))->toBeNull() // 3 is not a valid format
-        ->and(BarcodeFormat::fromHtml5QrcodeFormat(7))->toBeNull(); // 7 is not a valid format
+        ->and(BarcodeFormat::fromHtml5QrcodeFormat(7))->toBeNull() // MAXICODE, unsupported here
+        ->and(BarcodeFormat::fromHtml5QrcodeFormat(13))->toBeNull(); // RSS_EXPANDED, unsupported here
 });
 
 it('has all expected cases', function () {

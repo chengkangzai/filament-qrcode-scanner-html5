@@ -2,6 +2,13 @@
 
 All notable changes to `filament-qrcode-scanner-html5` will be documented in this file.
 
+## Unreleased
+
+### Fixed
+
+- **`modifyStateUsing()` was silently skipped on Filament v4 Pages** - The `processBarcodeScan` Livewire hook resolved the scanner action by iterating `getCachedForms()`, a deprecated alias that only `InteractsWithForms` provides. Filament v4 Pages use `InteractsWithSchemas` (via `BasePage`) and therefore do not have it, so the hook bailed out early and returned the raw scanned value — the PHP state modifier never ran. The hook now reads `getCachedSchemas()` (with a `getCachedForms()` fallback for older components).
+- **Corrected `BarcodeFormat` enum values** - `Code39`, `Code93`, `Code128`, `DataMatrix`, `Ean8` and `Pdf417` did not match `Html5QrcodeSupportedFormats` in html5-qrcode. Because these values are passed to the scanner as `formatsToSupport` and used to map a scan result back to a format, Code 39 barcodes could not be scanned at all with the default configuration, and several formats were reported under the wrong name. Values now match the library: Code39=3, Code93=4, Code128=5, DataMatrix=6, ITF=8, Ean13=9, Ean8=10, Pdf417=11.
+
 ## v2.1.1 - 2026-07-06
 
 ### Fixed

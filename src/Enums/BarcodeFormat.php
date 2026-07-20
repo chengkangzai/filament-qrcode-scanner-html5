@@ -5,21 +5,25 @@ namespace CCK\FilamentQrcodeScannerHtml5\Enums;
 /**
  * Barcode formats supported by the html5-qrcode library.
  *
- * @see https://github.com/mebjas/html5-qrcode
+ * The case values MUST match `Html5QrcodeSupportedFormats` in html5-qrcode: they
+ * are passed to the scanner as `formatsToSupport` and used to map a scan result
+ * back to a format.
+ *
+ * @see https://github.com/mebjas/html5-qrcode/blob/master/src/core.ts
  */
 enum BarcodeFormat: int
 {
     case QRCode = 0;
     case Aztec = 1;
     case Codabar = 2;
-    case Code39 = 4;
-    case Code93 = 5;
-    case Code128 = 6;
-    case DataMatrix = 12;
+    case Code39 = 3;
+    case Code93 = 4;
+    case Code128 = 5;
+    case DataMatrix = 6;
     case ITF = 8;
     case Ean13 = 9;
-    case Ean8 = 11;
-    case Pdf417 = 10;
+    case Ean8 = 10;
+    case Pdf417 = 11;
     case UpcA = 14;
     case UpcE = 15;
 

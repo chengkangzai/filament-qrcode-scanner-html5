@@ -114,7 +114,7 @@ TextInput::make('barcode')
     )
 ```
 
-Format IDs for JavaScript: QR=0, PDF417=10, Code39=4, Code128=6, DataMatrix=12, ITF=8
+Format IDs for JavaScript (`Html5QrcodeSupportedFormats`): QR=0, Code39=3, Code93=4, Code128=5, DataMatrix=6, ITF=8, PDF417=11
 
 ### Customize Labels and Messages
 
