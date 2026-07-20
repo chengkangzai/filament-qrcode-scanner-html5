@@ -2,7 +2,7 @@
 
 All notable changes to `filament-qrcode-scanner-html5` will be documented in this file.
 
-## Unreleased
+## v2.1.2 - 2026-07-20
 
 ### Fixed
 
