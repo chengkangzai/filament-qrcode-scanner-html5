@@ -26,6 +26,11 @@ class BarcodeScannerAction extends Action
      */
     protected ?Closure $stateModifierPhp = null;
 
+    /**
+     * Whether to hide the action when the schema component it is attached to is disabled.
+     */
+    protected bool | Closure $shouldHideWhenFieldDisabled = true;
+
     public static function getDefaultName(): ?string
     {
         return 'barcode-scanner';
@@ -104,5 +109,50 @@ class BarcodeScannerAction extends Action
     public function getStateModifierPhp(): ?Closure
     {
         return $this->stateModifierPhp;
+    }
+
+    /**
+     * Control whether the scanner hides itself when its field is disabled.
+     *
+     * On by default. A disabled field is not saved, so scanning into it would only
+     * rewrite a value on screen that never persists — which reads to the user as an
+     * edit that silently did nothing.
+     *
+     * Pass `false` for a deliberately scan-only field: one disabled to stop manual
+     * typing but kept in the payload with `->dehydrated()`.
+     */
+    public function hideWhenFieldDisabled(bool | Closure $condition = true): static
+    {
+        $this->shouldHideWhenFieldDisabled = $condition;
+
+        return $this;
+    }
+
+    public function shouldHideWhenFieldDisabled(): bool
+    {
+        return (bool) $this->evaluate($this->shouldHideWhenFieldDisabled);
+    }
+
+    /**
+     * Filament never cascades a field's disabled state to its affix actions — the
+     * `disabled` flag on the input wrapper is styling only, and affix actions are
+     * filtered by `isVisible()` alone. So the action has to ask its own field.
+     *
+     * This is applied by overriding `isHidden()` rather than calling `->hidden()` in
+     * `setUp()`, because `hidden()` writes a single property: a consumer setting their
+     * own `->hidden()` would silently drop the guard. Overriding ORs the two together,
+     * and composes with `->visible()`, which Filament tracks separately.
+     */
+    public function isHidden(): bool
+    {
+        if (parent::isHidden()) {
+            return true;
+        }
+
+        if (! $this->shouldHideWhenFieldDisabled()) {
+            return false;
+        }
+
+        return $this->getSchemaComponent()?->isDisabled() ?? false;
     }
 }

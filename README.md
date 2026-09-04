@@ -116,6 +116,32 @@ TextInput::make('barcode')
 
 Format IDs for JavaScript (`Html5QrcodeSupportedFormats`): QR=0, Code39=3, Code93=4, Code128=5, DataMatrix=6, ITF=8, PDF417=11
 
+### Disabled Fields
+
+The scanner hides itself whenever the field it is attached to is disabled — including
+when the whole schema is disabled, as on a Filament view page that falls back to
+rendering the edit form read-only.
+
+This matters because Filament does not cascade a field's disabled state to its affix
+actions: the `disabled` flag on the input wrapper is styling only, and affix actions are
+filtered by `isVisible()` alone. Without the guard the camera button stays live on a
+read-only field, and scanning writes a value the form can never save — which reads to
+the user as an edit that silently did nothing.
+
+If you have a deliberately scan-only field — disabled to stop manual typing, but kept in
+the payload with `->dehydrated()` — opt out:
+
+```php
+use CCK\FilamentQrcodeScannerHtml5\BarcodeScannerAction;
+
+TextInput::make('barcode')
+    ->disabled()
+    ->dehydrated()
+    ->suffixAction(
+        BarcodeScannerAction::make()->hideWhenFieldDisabled(false)
+    )
+```
+
 ### Customize Labels and Messages
 
 ```php

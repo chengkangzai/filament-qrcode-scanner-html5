@@ -2,6 +2,16 @@
 
 All notable changes to `filament-qrcode-scanner-html5` will be documented in this file.
 
+## v2.1.3 - 2026-09-04
+
+### Fixed
+
+- **The scanner stayed live on disabled fields** - Filament never cascades a field's disabled state to its affix actions: the `disabled` flag on the input wrapper is styling only, and affix actions are filtered by `isVisible()` alone. So the camera button rendered and stayed clickable on a disabled field, and because the scanner modal calls `$wire.set()` unconditionally, scanning rewrote a value the form could never save — which reads to the user as an edit that silently did nothing. Most visibly on a Filament view page, where `ViewRecord::defaultForm()` renders the edit form with `->disabled()`. `BarcodeScannerAction` now hides itself when its field is disabled, whether disabled on the field itself or via its container.
+
+### Added
+
+- **`hideWhenFieldDisabled()`** - Opts out of the above for a deliberately scan-only field: one disabled to stop manual typing but kept in the payload with `->dehydrated()`. The guard is applied by overriding `isHidden()` rather than calling `->hidden()` internally, so a consumer setting their own `->hidden()` condition cannot silently drop it.
+
 ## v2.1.2 - 2026-07-20
 
 ### Fixed
